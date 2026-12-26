@@ -2,11 +2,11 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>التقويم الدراسي ٢٠٢٦/٢٠٢٧ — سلطنة عُمان</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Naskh+Arabic:wght@600;700&family=Noto+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
 :root{
   --bg:#f4f6fa; --surface:#fff; --surface-2:#eef2f7; --text:#0f172a; --muted:#475569; --border:#dbe2ec;
@@ -40,8 +40,8 @@
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--text);font:400 16px/1.6 "Noto Sans Arabic","Segoe UI",Tahoma,sans-serif}
-h1,h2,h3{font-family:"Noto Naskh Arabic","Noto Sans Arabic",serif;line-height:1.35;margin:0;text-wrap:balance}
+body{margin:0;background:var(--bg);color:var(--text);font:400 16px/1.6 "Cairo","Segoe UI",Tahoma,sans-serif}
+h1,h2,h3{font-family:"Cairo","Segoe UI",Tahoma,sans-serif;font-weight:800;line-height:1.4;margin:0;text-wrap:balance}
 button,input,select{font:inherit;color:inherit}
 button{cursor:pointer}
 :focus-visible{outline:3px solid var(--focus);outline-offset:2px}
@@ -84,6 +84,8 @@ input[type=password]{min-height:44px;border:1px solid var(--border);border-radiu
 nav.bar{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);padding:12px 0;margin-top:8px;border-bottom:1px solid var(--border)}
 .tabs{display:flex;gap:4px;background:var(--surface-2);padding:4px;border-radius:12px;width:max-content;max-width:100%;overflow-x:auto}
 .tab{border:0;background:transparent;min-height:40px;padding:4px 16px;border-radius:9px;font-weight:600;color:var(--muted);white-space:nowrap}
+nav.bar .tab svg{display:none}
+#content{scroll-margin-top:72px}
 .tab[aria-selected="true"]{background:var(--surface);color:var(--text);box-shadow:var(--shadow)}
 .legend{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0}
 .legend[hidden]{display:none}
@@ -180,6 +182,16 @@ footer{border-top:1px solid var(--border);padding:18px 0 32px;color:var(--muted)
   .big .day.mark::after{display:block}
   .stat .v{font-size:1.5rem}
   .fields label{min-width:100%}
+  body{padding-bottom:calc(72px + env(safe-area-inset-bottom))}
+  nav.bar{position:fixed;top:auto;bottom:0;inset-inline:0;margin:0;padding:6px 0 calc(6px + env(safe-area-inset-bottom));background:var(--surface);backdrop-filter:none;border-bottom:0;border-top:1px solid var(--border);box-shadow:0 -6px 20px -12px rgba(15,23,42,.35)}
+  nav.bar .wrap{padding:0 8px}
+  nav.bar .tabs{background:transparent;padding:0;gap:2px}
+  nav.bar .tab{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:56px;gap:2px;padding:4px 2px;font-size:.75rem;line-height:1.3}
+  nav.bar .tab svg{display:block;width:22px;height:22px}
+  nav.bar .tab[aria-selected="true"]{background:var(--surface-2);color:var(--primary);box-shadow:none}
+  .toast{bottom:calc(84px + env(safe-area-inset-bottom))}
+  #content{scroll-margin-top:0;padding-top:16px}
+  .legend{margin-top:0}
   .df{padding:8px 10px;gap:6px}
   .df .btn{flex:1;min-width:0;padding:4px 6px;font-size:.8rem;line-height:1.35}
 }
@@ -213,7 +225,6 @@ footer{border-top:1px solid var(--border);padding:18px 0 32px;color:var(--muted)
     </div>
     <div class="actions">
       <button class="btn primary" id="editBtn"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 11h12v9H6zM8 11V8a4 4 0 018 0v3"/></svg>تعديل (للمدير)</button>
-      <button class="btn" id="icsBtn"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m0 0l-4-4m4 4l4-4M5 20h14"/></svg>تصدير للتقويم</button>
       <button class="btn icon" id="printBtn" aria-label="طباعة"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 9V4h10v5M7 17H4v-7h16v7h-3M7 14h10v6H7z"/></svg></button>
       <button class="btn icon" id="themeBtn" aria-label="تبديل الوضع الليلي"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 019.5 4 8 8 0 1020 14.5z"/></svg></button>
     </div>
@@ -228,15 +239,15 @@ footer{border-top:1px solid var(--border);padding:18px 0 32px;color:var(--muted)
 <nav class="bar" aria-label="طرق العرض">
   <div class="wrap">
     <div class="tabs" role="tablist" id="tabs">
-      <button class="tab" role="tab" data-view="year">العام كاملاً</button>
-      <button class="tab" role="tab" data-view="month">شهري</button>
-      <button class="tab" role="tab" data-view="events">المناسبات</button>
-      <button class="tab" role="tab" data-view="summary">الإحصاءات</button>
+      <button class="tab" role="tab" data-view="year"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z"/></svg><span>العام كاملاً</span></button>
+      <button class="tab" role="tab" data-view="month"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v14H4zM4 10h16M8 3v5M16 3v5"/></svg><span>شهري</span></button>
+      <button class="tab" role="tab" data-view="events"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01"/></svg><span>المناسبات</span></button>
+      <button class="tab" role="tab" data-view="summary"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20v-8M12 20V4M19 20v-11M3 20h18"/></svg><span>الإحصاءات</span></button>
     </div>
   </div>
 </nav>
 
-<div class="wrap">
+<div class="wrap" id="content">
   <div class="legend" id="legend" role="group" aria-label="مفتاح التقويم — اضغط لإبراز نوع من الأيام"></div>
   <main id="main" tabindex="-1"></main>
 </div>
@@ -692,29 +703,19 @@ function download(name, text, type){
   a.download = name; a.click();
   setTimeout(()=>URL.revokeObjectURL(a.href), 1000);
 }
-function ics(){
-  const x = v => v.replace(/[\\;,]/g, "\\$&").replace(/\r?\n/g,"\\n");
-  const stamp = new Date().toISOString().replace(/[-:]|\.\d{3}/g,"");
-  const lines = ["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//om-school-calendar//AR","CALSCALE:GREGORIAN"];
-  events().forEach((e,i) => lines.push("BEGIN:VEVENT",`UID:${e.start}-${i}@om-school-calendar`,`DTSTAMP:${stamp}`,
-    `DTSTART;VALUE=DATE:${e.start.replace(/-/g,"")}`,`DTEND;VALUE=DATE:${addDays(e.end,1).replace(/-/g,"")}`,
-    `SUMMARY:${x(e.name + (e.tags.includes("متوقع") ? " (متوقع)" : ""))}`,"TRANSP:TRANSPARENT","END:VEVENT"));
-  lines.push("END:VCALENDAR");
-  download("oman-school-calendar-2026-2027.ics", lines.join("\r\n"), "text/calendar;charset=utf-8");
-}
-
 /* ====== الأحداث ====== */
 function setView(v){ view = v; history.replaceState(null,"","#"+v); render(); }
+const toContent = () => $("#content").scrollIntoView({ behavior:"instant" });
 
 document.addEventListener("click", e => {
   const b = e.target.closest("button"); if (!b) return;
   const d = b.dataset;
-  if (d.view) setView(d.view);
+  if (d.view){ setView(d.view); if ($("#content").getBoundingClientRect().top < 0) toContent(); }
   else if (d.etab){ etab = d.etab; $("#editorBody").scrollTop = 0; renderEditor(); }
   else if (d.filter){ filter = filter === d.filter ? null : d.filter; renderLegend(); renderMain(); $(`[data-filter="${d.filter}"]`).focus(); }
-  else if (d.open){ month = d.open; setView("month"); scrollTo(0, $("nav.bar").offsetTop); }
+  else if (d.open){ month = d.open; setView("month"); toContent(); }
   else if (d.step){ month = MONTHS[MONTHS.indexOf(month) + +d.step]; renderMain(); ($(`[data-step="${d.step}"]:not([disabled])`) || $("#main")).focus(); }
-  else if (d.goto){ month = d.goto.slice(0,7); setView("month"); scrollTo(0, $("nav.bar").offsetTop); $(`[data-date="${d.goto}"]`)?.focus({preventScroll:true}); }
+  else if (d.goto){ month = d.goto.slice(0,7); setView("month"); toContent(); $(`[data-date="${d.goto}"]`)?.focus({preventScroll:true}); }
   else if ("publish" in d) publish();
   else if (d.date) openDay(d.date);
   else if (d.nudge) setHijri(d.k, addDays(hijriStart(state,d.k), +d.nudge));
@@ -795,7 +796,6 @@ function publish(){
   $("#editor").close(); $("#pubDlg").showModal();
 }
 $("#printBtn").onclick = () => print();
-$("#icsBtn").onclick = () => { ics(); toast("جارٍ تنزيل ملف التقويم (.ics)"); };
 $("#exportBtn").onclick = () => download("تعديلات-التقويم.json", JSON.stringify(state,null,2), "application/json");
 $("#importBtn").onclick = () => $("#importFile").click();
 $("#importFile").onchange = async e => {
