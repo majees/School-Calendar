@@ -4,9 +4,11 @@ window.CALENDAR_SETTINGS = {
     "iterations": 310000,
     "hash": "f84691644041d7a78e97f2eebeea26ad970071dae3b5f9f53ba638a8102970f4"
   },
-  "updated": "2026-12-26T12:48:47.555Z",
+  "updated": "2026-12-26T13:08:44.021Z",
   "data": {
-    "hijri": {},
+    "hijri": {
+      "1448-07": "2026-12-11"
+    },
     "holidays": {
       "isra": {
         "start": "2027-01-13",
